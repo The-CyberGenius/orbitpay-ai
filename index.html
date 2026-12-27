@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbitPay AI — Stellar Testnet Payment Links</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stellar-sdk/12.3.0/stellar-sdk.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head><body><main>
+<header><h1>🚀 OrbitPay AI</h1><p>AI-written Stellar payment requests. Testnet only — no real money.</p></header>
+<section class="card"><h2>1. Create a testnet wallet</h2>
+<button id="createWallet">Generate + fund testnet wallet</button><div id="wallet" class="mono"></div></section>
+<section class="card"><h2>2. Describe what you're charging for</h2>
+<label>Your Stellar address (destination)<input id="dest" placeholder="G..."></label>
+<label>Amount (XLM)<input id="amount" type="number" value="25" min="0.0000001" step="any"></label>
+<label>What is this for?<input id="purpose" value="AI chatbot setup for a small business"></label>
+<label>Client name<input id="client" value="Alex"></label>
+<label>Tone<select id="tone"><option>friendly</option><option>professional</option><option>short</option></select></label>
+<button id="generate">Generate AI payment request</button></section>
+<section class="card" id="result" hidden><h2>3. Share this payment request</h2>
+<p id="note"></p><div id="qr"></div><p class="mono" id="uri"></p>
+<button id="copy">Copy payment link</button><button id="payDemo">Pay it now (testnet demo)</button>
+<p id="status" class="mono"></p></section>
+<footer>Built for Stellar Hacks: Full Orbit · Stellar testnet · SEP-7 · Friendbot</footer>
+</main><script src="app.js"></script></body></html>
