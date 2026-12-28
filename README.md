@@ -16,7 +16,7 @@ No install, no API keys, no real money. Everything runs on **Stellar testnet**.
 
 1. Open the live demo (or run locally, below).
 2. Click **Generate + fund testnet wallet** → a real Stellar keypair is created in your browser and funded with 10,000 testnet XLM via **Friendbot**. Your address + balance appear on screen.
-3. The form is pre-filled (25 XLM · "AI chatbot setup for a small business" · client "Alex" · friendly tone). Change anything, or just click **Generate AI payment request**.
+3. The form is pre-filled (25 XLM · "AI chatbot setup for a small business" · client "Alex" · friendly tone). Change anything, or just click **Generate payment request**.
 4. You get: a tone-aware payment note (local templates), a **QR code**, and a copyable **SEP-7 `web+stellar:pay` URI** carrying destination, amount, memo and message.
 5. Click **Pay it now (testnet demo)** → the app builds, signs and submits a **real Stellar testnet transaction** via Horizon and shows the tx hash with a **Stellar Expert** link. Open it: amount, memo (`orbitpay-…`) and source account match what you just created.
 

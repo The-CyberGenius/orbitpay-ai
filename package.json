@@ -1,1 +1,1 @@
-{"description":"AI-written Stellar testnet payment requests (SEP-7)","license":"MIT","name":"orbitpay-ai","scripts":{"start":"python3 -m http.server 8080"},"version":"1.0.0"}
+{"description":"Tone-aware Stellar testnet payment requests (SEP-7)","license":"MIT","name":"orbitpay-ai","scripts":{"start":"python3 -m http.server 8080"},"version":"1.0.0"}
