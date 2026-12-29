@@ -1,23 +1,147 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OrbitPay AI — Stellar Testnet Payment Links</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbitPay AI — Stellar Testnet Payment Requests</title>
+<meta name="description" content="Tone-aware Stellar payment requests: describe the charge, share a SEP-7 QR, get paid in seconds. Testnet demo.">
 <link rel="stylesheet" href="styles.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/stellar-sdk/12.3.0/stellar-sdk.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-</head><body><main>
-<header><h1>🚀 OrbitPay AI</h1><p>Tone-aware Stellar payment requests — describe the charge, share a QR, get paid in seconds. Testnet only — no real money.</p></header>
-<section class="card"><h2>1. Create a testnet wallet</h2>
-<button id="createWallet">Generate + fund testnet wallet</button><div id="wallet" class="mono"></div></section>
-<section class="card"><h2>2. Describe what you're charging for</h2>
-<label>Your Stellar address (destination)<input id="dest" placeholder="G..."></label>
-<label>Amount (XLM)<input id="amount" type="number" value="25" min="0.0000001" step="any"></label>
-<label>What is this for?<input id="purpose" value="AI chatbot setup for a small business"></label>
-<label>Client name<input id="client" value="Alex"></label>
-<label>Tone<select id="tone"><option>friendly</option><option>professional</option><option>short</option></select></label>
-<button id="generate">Generate payment request</button></section>
-<section class="card" id="result" hidden><h2>3. Share this payment request</h2>
-<p id="note"></p><div id="qr"></div><p class="mono" id="uri"></p>
-<button id="copy">Copy payment link</button><button id="payDemo">Pay it now (testnet demo)</button>
-<p id="status" class="mono"></p></section>
-<footer>Built for Stellar Hacks: Full Orbit · Stellar testnet · SEP-7 · Friendbot</footer>
-</main><script src="app.js"></script></body></html>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./"><span class="brand-mark">◉</span> OrbitPay <span class="brand-ai">AI</span></a>
+    <nav class="topnav">
+      <a href="#create">Create request</a>
+      <a href="#proof">Proof</a>
+      <a href="https://github.com/The-CyberGenius/orbitpay-ai" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://youtu.be/Azb1l4rRaG8" target="_blank" rel="noopener">Demo video</a>
+    </nav>
+  </div>
+</header>
+
+<div class="statsbar">
+  <div class="wrap stats">
+    <div class="stat"><span class="stat-label">Network</span><span class="stat-value"><span class="dot"></span>Stellar Testnet</span></div>
+    <div class="stat"><span class="stat-label">Standard</span><span class="stat-value">SEP-7 payment URI</span></div>
+    <div class="stat"><span class="stat-label">Settlement</span><span class="stat-value">Seconds · fraction of a cent</span></div>
+    <div class="stat"><span class="stat-label">Proof tx</span><span class="stat-value mono"><a href="https://stellar.expert/explorer/testnet/tx/c1dc02d4c44890a1cc0b58cf81158cc6ca631f7bace19eb56b8a379e271bd3db" target="_blank" rel="noopener">c1dc02d4…bd3db ↗</a></span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Stellar payment requests, without the awkward ask.</h1>
+    <p>Describe the charge, pick a tone, share a QR. OrbitPay drafts the note from
+    <strong>local tone-aware templates</strong> (no LLM in this demo), packs it into a
+    SEP-7 payment link, and settles on Stellar testnet in seconds.</p>
+    <p class="notice">Testnet only — no real money. Wallet secret is generated in your browser tab and never leaves it.</p>
+  </section>
+
+  <section class="card" id="create">
+    <div class="card-head"><h2><span class="step">1</span> Create a testnet wallet</h2><span class="tag">Friendbot</span></div>
+    <div class="card-body">
+      <p class="muted">Generates a real Stellar keypair in this tab and funds it with testnet XLM via Friendbot.</p>
+      <button id="createWallet" class="btn btn-primary">Generate + fund testnet wallet</button>
+      <div id="wallet" class="mono output"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2><span class="step">2</span> Describe what you're charging for</h2><span class="tag">Local templates</span></div>
+    <div class="card-body">
+      <label>Your Stellar address (destination)
+        <input id="dest" class="mono" placeholder="G…" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="grid2">
+        <label>Amount (XLM)
+          <input id="amount" type="number" value="25" min="0.0000001" step="any">
+        </label>
+        <label>Tone
+          <select id="tone"><option>friendly</option><option>professional</option><option>short</option></select>
+        </label>
+      </div>
+      <div class="grid2">
+        <label>What is this for?
+          <input id="purpose" value="AI chatbot setup for a small business">
+        </label>
+        <label>Client name
+          <input id="client" value="Alex">
+        </label>
+      </div>
+      <button id="generate" class="btn btn-primary">Generate payment request</button>
+    </div>
+  </section>
+
+  <section class="card" id="result" hidden>
+    <div class="card-head"><h2><span class="step">3</span> Share this payment request</h2><span class="tag tag-green">SEP-7</span></div>
+    <div class="card-body">
+      <table class="kv">
+        <tr><th>Payment note</th><td id="note"></td></tr>
+        <tr><th>SEP-7 URI</th><td class="mono break" id="uri"></td></tr>
+      </table>
+      <div class="qr-row">
+        <div id="qr"></div>
+        <div>
+          <p class="muted">Client scans the QR or opens the link in any Stellar wallet — destination, amount, memo and message arrive pre-filled.</p>
+          <button id="copy" class="btn">Copy payment link</button>
+          <button id="payDemo" class="btn btn-primary">Pay it now (testnet demo)</button>
+          <p id="status" class="mono output"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="proof">
+    <div class="card-head"><h2>Verified on-chain proof</h2><span class="tag tag-green">Successful</span></div>
+    <div class="card-body table-scroll">
+      <table class="data">
+        <thead><tr><th>Tx hash</th><th>Amount</th><th>Memo</th><th>Ledger</th><th>Explorer</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/c1dc02d4c44890a1cc0b58cf81158cc6ca631f7bace19eb56b8a379e271bd3db" target="_blank" rel="noopener">c1dc02d4c44890a1…271bd3db</a></td>
+            <td>25 XLM <span class="muted">(testnet)</span></td>
+            <td class="mono">orbitpay-my711jrb</td>
+            <td class="mono">6484716</td>
+            <td><a href="https://stellar.expert/explorer/testnet/tx/c1dc02d4c44890a1cc0b58cf81158cc6ca631f7bace19eb56b8a379e271bd3db" target="_blank" rel="noopener">Stellar Expert ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted small">A real signed transaction submitted by this demo via Horizon testnet — click through and verify amount and memo yourself.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>How it works</h2></div>
+    <div class="card-body table-scroll">
+      <table class="data">
+        <thead><tr><th>Step</th><th>What happens</th><th>Stellar tech</th></tr></thead>
+        <tbody>
+          <tr><td>Wallet</td><td>Keypair generated in-browser, funded instantly</td><td class="mono">Keypair.random() + Friendbot</td></tr>
+          <tr><td>Describe</td><td>Client, purpose, amount, tone → payment note</td><td>Local tone-aware templates (LLM swap point)</td></tr>
+          <tr><td>Request</td><td>Note + amount + memo packed into link and QR</td><td class="mono">SEP-7 web+stellar:pay</td></tr>
+          <tr><td>Settle</td><td>Build, sign, submit; hash linked to explorer</td><td class="mono">Horizon · Operation.payment · Memo.text</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>OrbitPay AI · Built for Stellar Hacks: Full Orbit</span>
+    <span>
+      <a href="https://dorahacks.io/build/56863" target="_blank" rel="noopener">DoraHacks</a> ·
+      <a href="https://github.com/The-CyberGenius/orbitpay-ai" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://youtu.be/Azb1l4rRaG8" target="_blank" rel="noopener">Video</a> ·
+      Stellar testnet · SEP-7 · Friendbot
+    </span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
