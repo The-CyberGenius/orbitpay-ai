@@ -7,10 +7,10 @@ A freelancer describes what they're charging for; OrbitPay drafts the payment no
 | | |
 |---|---|
 | **Live demo** | https://the-cybergenius.github.io/orbitpay-ai/ |
-| **Demo video** (70s, unlisted) | https://youtu.be/Azb1l4rRaG8 |
+| **Demo video** (70s, unlisted) | https://youtu.be/mswnmoWAtMg |
 | **DoraHacks build** | https://dorahacks.io/build/56863 |
 | **Repo** | https://github.com/The-CyberGenius/orbitpay-ai |
-| **Built for** | Stellar Hacks: Full Orbit (submission deadline extended to 1 Jan 2027) |
+| **Built for** | Stellar Hacks: Full Orbit (deadline 31 Dec 2026 23:59 UTC) |
 
 > **Verified testnet proof:** tx [`c1dc02d4c44890a1cc0b58cf81158cc6ca631f7bace19eb56b8a379e271bd3db`](https://stellar.expert/explorer/testnet/tx/c1dc02d4c44890a1cc0b58cf81158cc6ca631f7bace19eb56b8a379e271bd3db) — 25 testnet XLM, memo `orbitpay-my711jrb`, ledger 6484716. Click it: amount and memo match the demo flow below.
 
@@ -22,7 +22,7 @@ A freelancer describes what they're charging for; OrbitPay drafts the payment no
 
 **Solution:** OrbitPay is a friendly front-end for a protocol Stellar already designed. SEP-7 URIs carry destination, amount, memo and message into any Stellar wallet, pre-filled. OrbitPay adds the part SEP-7 doesn't: drafting the ask itself, in the right tone.
 
-**Who:** freelancers and small sellers billing clients anywhere — especially the ~15M+ freelancers in India billing foreign clients who will scan a QR faster than they'll wire money.
+**Who:** freelancers and small sellers billing clients anywhere — especially freelancers in India billing foreign clients who will scan a QR faster than they'll wire money.
 
 ## How it works
 
