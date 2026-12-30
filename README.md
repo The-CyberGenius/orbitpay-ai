@@ -7,10 +7,10 @@ A freelancer describes what they're charging for; OrbitPay drafts the payment no
 | | |
 |---|---|
 | **Live demo** | https://the-cybergenius.github.io/orbitpay-ai/ |
-| **Demo video** (70s, unlisted) | https://youtu.be/mswnmoWAtMg |
+| **Demo video** (71s, unlisted) | https://youtu.be/mswnmoWAtMg |
 | **DoraHacks build** | https://dorahacks.io/build/56863 |
 | **Repo** | https://github.com/The-CyberGenius/orbitpay-ai |
-| **Built for** | Stellar Hacks: Full Orbit (deadline 31 Dec 2026 23:59 UTC) |
+| **Built for** | Stellar Hacks: Full Orbit (deadline 1 Jan 2027 22:30 IST) |
 
 > **Verified testnet proof:** tx [`c1dc02d4c44890a1cc0b58cf81158cc6ca631f7bace19eb56b8a379e271bd3db`](https://stellar.expert/explorer/testnet/tx/c1dc02d4c44890a1cc0b58cf81158cc6ca631f7bace19eb56b8a379e271bd3db) — 25 testnet XLM, memo `orbitpay-my711jrb`, ledger 6484716. Click it: amount and memo match the demo flow below.
 
